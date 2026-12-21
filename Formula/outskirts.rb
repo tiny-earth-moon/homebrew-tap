@@ -1,16 +1,16 @@
 class Outskirts < Formula
   desc "Finds unused code in Swift projects (community-maintained fork of Periphery)"
   homepage "https://github.com/tiny-earth-moon/outskirts"
-  url "https://github.com/tiny-earth-moon/outskirts/archive/refs/tags/3.34.3.tar.gz"
-  sha256 "77cf2a208ec9746880a2ed9c6de310837e01a3b94e7b6ca8b7febb525ec25455"
+  url "https://github.com/tiny-earth-moon/outskirts/archive/refs/tags/3.34.5.tar.gz"
+  sha256 "6f6fb27a256a792613ce63c2fed07afd0e24a8020fcd4b2d6c0a08e6c53d2ec6"
   license "MIT"
   head "https://github.com/tiny-earth-moon/outskirts.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/tiny-earth-moon/outskirts/releases/download/3.34.3"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "4e1e601698d7d8a7a8f905e02a8eb4ef42ce293c6e9ffa03adecca7b0a33e8be"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "2163df1174bbba7fe31aee3c13d7bbcc504672ce8e54a31bdbea61b9e1e855a5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "fd6b8b1a41dec2b712d2169d5749ae959d1cc2fcc93ed4451b05c0240d2bc6cc"
+    root_url "https://github.com/tiny-earth-moon/outskirts/releases/download/3.34.5"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ebb36b86df6916c02e5deb31bfae3fd378fe28c8947acfbf0162656dc0ab442"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21e8b3294d4679ad14e41c329fbd11837bf83914297a4c13714a21a775ef2e90"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ada1660fc1125ce993c86be59233095315fb675550f1e96165d3687e6c976ad7"
   end
 
   depends_on :macos
@@ -20,9 +20,13 @@ class Outskirts < Formula
   conflicts_with "periphery-pro/tap/periphery-cli", because: "both install a `periphery` binary"
 
   def install
+    # Swift Build (Xcode 27.3 and later) runs the C compiler with a reset environment, and Homebrew's
+    # compiler shims, set in CC and CXX, refuse to run without theirs: the toolchain's clang is used instead.
+    ENV.delete "CC"
+    ENV.delete "CXX"
     args = %w[--disable-sandbox -c release --product outskirts]
-    # outskirts links @rpath/libIndexStore.dylib and swift-index-store only adds the building
-    # Xcode to the rpath, e.g. /Applications/Xcode_27.2.app on a CI runner. A bottle must find
+    # outskirts links @rpath/libIndexStore.dylib and the vendored IndexStore target only adds the building
+    # Xcode to the rpath, e.g. /Applications/Xcode_27.3.app on a CI runner. A bottle must find
     # the library on the user's machine: the default Xcode location first, then the Command Line
     # Tools, which homebrew-core's periphery formula also relies on.
     if build.bottle?
