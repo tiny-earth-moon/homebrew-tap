@@ -1,16 +1,16 @@
 class Outskirts < Formula
   desc "Finds unused code in Swift projects (community-maintained fork of Periphery)"
   homepage "https://github.com/tiny-earth-moon/outskirts"
-  url "https://github.com/tiny-earth-moon/outskirts/archive/refs/tags/3.34.5.tar.gz"
-  sha256 "6f6fb27a256a792613ce63c2fed07afd0e24a8020fcd4b2d6c0a08e6c53d2ec6"
+  url "https://github.com/tiny-earth-moon/outskirts/archive/refs/tags/3.35.0.tar.gz"
+  sha256 "fee70fd41f0c0cc7e3315d76a1c09f1699a6c151fe421d17bf0e2c180a8a4ebe"
   license "MIT"
   head "https://github.com/tiny-earth-moon/outskirts.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/tiny-earth-moon/outskirts/releases/download/3.34.5"
-    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "7ebb36b86df6916c02e5deb31bfae3fd378fe28c8947acfbf0162656dc0ab442"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "21e8b3294d4679ad14e41c329fbd11837bf83914297a4c13714a21a775ef2e90"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "ada1660fc1125ce993c86be59233095315fb675550f1e96165d3687e6c976ad7"
+    root_url "https://github.com/tiny-earth-moon/outskirts/releases/download/3.35.0"
+    sha256 cellar: :any_skip_relocation, arm64_golden_gate: "cbe748f6ee1a7ebc947fa543ef8c0b0f427a210301dcc25dee7a364fa6def3b2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:       "0810ac3434060cf812805d22afad5531e44d21179d4e49d948d5356807c7e4e5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:     "b9baa6e418c43c3f77ddb0b19585e6880591ece1a97095081b9c472b5c281395"
   end
 
   depends_on :macos
